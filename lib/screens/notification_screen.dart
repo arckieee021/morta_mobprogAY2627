@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../widgets/notification.dart' as notif;
+import '../widgets/custom_info.dart';
 
 class NotificationScreen extends StatelessWidget {
   const NotificationScreen({super.key});
@@ -11,6 +11,7 @@ class NotificationScreen extends StatelessWidget {
       'name': 'Cyrus Robles',
       'post': 'New Post',
       'description': 'Shared a new photo.',
+      'imageUrl': 'https://picsum.photos/100',
     },
     {
       'name': 'Roben Juanatas',
@@ -116,10 +117,12 @@ class NotificationScreen extends StatelessWidget {
         itemBuilder: (context, index) {
           final item = notifications[index];
 
-          return notif.Notification(
+          return CustomInfo(
             name: item['name']!,
             post: item['post']!,
             description: item['description']!,
+            imageUrl: item['imageUrl'],
+            imageAsset: item['imageAsset'],
           );
         },
       ),

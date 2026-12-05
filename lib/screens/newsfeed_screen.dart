@@ -1,7 +1,6 @@
-
 import 'package:flutter/material.dart';
 
-import '../widgets/newsfeed_card.dart';
+import '../widgets/post_card.dart';
 
 class NewsfeedScreen extends StatelessWidget {
   const NewsfeedScreen({super.key});
@@ -96,14 +95,17 @@ class NewsfeedScreen extends StatelessWidget {
       itemBuilder: (context, index) {
         final post = posts[index];
 
-        return NewsfeedCard(
-          name: post['name'],
-          post: post['post'],
-          date: post['date'],
-          likes: post['likes'],
-          comments: post['comments'],
-          imageUrl: post['imageUrl'],
-        );
+        return PostCard(
+  name: post['name'],
+  post: post['post'],
+  date: post['date'],
+  likes: post['likes'],
+  comments: post['comments'],
+  imageUrl: post['imageUrl'],
+  imageAsset: post['imageAsset'],
+  avatarUrl: post['avatarUrl'],
+  avatarAsset: post['avatarAsset'],
+);
       },
     );
   }
