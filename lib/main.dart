@@ -20,7 +20,7 @@ class RoblesFacebook extends StatelessWidget {
       builder: (context, child) {
         return MaterialApp(
           debugShowCheckedModeBanner: false,
-          title: 'Facebook Replication',
+          title: 'Vibely',
           initialRoute: '/home',
           routes: {
             '/newsfeed': (context) => const NewsfeedScreen(),

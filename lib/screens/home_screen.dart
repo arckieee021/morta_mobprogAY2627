@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
 import '../constants.dart';
 import 'newsfeed_screen.dart';
+import 'notification_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -12,64 +12,51 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  int _selectedIndex = 0;
+  int selectedIndex = 0;
 
-  final PageController _pageController = PageController();
+  final List<String> titles = ['Vibely', 'Notifications', 'Profile'];
 
-  @override
-  void dispose() {
-    _pageController.dispose();
-    super.dispose();
-  }
+  final List<Widget> screens = [
+    const NewsfeedScreen(),
+    const NotificationScreen(),
+    const Center(child: Text('My Profile')),
+  ];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: FB_TEXT_COLOR_WHITE,
-        elevation: 2,
-        title: Text(
-          'facebook',
-          style: TextStyle(
-            color: FB_PRIMARY,
-            fontSize: 25.sp,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-      ),
+  backgroundColor: fbPrimary,
+  foregroundColor: fbTextColorWhite,
+  title: Text(
+    titles[selectedIndex],
+    style: TextStyle(
+      fontSize: 22.sp,
+      fontWeight: FontWeight.bold,
+    ),
+  ),
+),
 
-      body: PageView(
-        controller: _pageController,
-        onPageChanged: (page) {
-          setState(() {
-            _selectedIndex = page;
-          });
-        },
-        children: const [
-          NewsfeedScreen(),
-          Center(child: Text('Notifications', style: TextStyle(fontSize: 20))),
-        ],
-      ),
+      body: screens[selectedIndex],
 
       bottomNavigationBar: BottomNavigationBar(
-        currentIndex: _selectedIndex,
+  backgroundColor: Colors.white,
+  selectedItemColor: fbPrimary,
+  unselectedItemColor: Colors.grey,
+  currentIndex: selectedIndex,
+        
         onTap: (index) {
           setState(() {
-            _selectedIndex = index;
+            selectedIndex = index;
           });
-
-          _pageController.jumpToPage(index);
         },
-        selectedItemColor: FB_PRIMARY,
-        unselectedItemColor: Colors.grey,
-        showSelectedLabels: false,
-        showUnselectedLabels: false,
         items: const [
           BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
           BottomNavigationBarItem(
             icon: Icon(Icons.notifications),
             label: 'Notifications',
           ),
+          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
         ],
       ),
     );
